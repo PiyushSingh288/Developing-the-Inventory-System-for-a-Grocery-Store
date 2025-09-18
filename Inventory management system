@@ -1,0 +1,140 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+const int MAX = 100; // maximum number of items
+
+
+struct InventoryItem {
+    int ItemID;
+    string ItemName;
+    int Quantity;
+    float Price;
+};
+
+
+class InventorySystem {
+private:
+    InventoryItem items[MAX]; // array to store items
+    int count;                // number of items currently stored
+
+public:
+    InventorySystem() {
+        count = 0;
+    }
+
+    
+    void insertItem(int id, string name, int qty, float price) {
+        if (count < MAX) {
+            items[count].ItemID = id;
+            items[count].ItemName = name;
+            items[count].Quantity = qty;
+            items[count].Price = price;
+            count++;
+            cout << "Item inserted successfully.\n";
+        } else {
+            cout << "Inventory is full.\n";
+        }
+    }
+
+   
+    void deleteItem(int id) {
+        for (int i = 0; i < count; i++) {
+            if (items[i].ItemID == id) {
+                // shift remaining items left
+                for (int j = i; j < count - 1; j++) {
+                    items[j] = items[j + 1];
+                }
+                count--;
+                cout << "Item deleted successfully.\n";
+                return;
+            }
+        }
+        cout << "Item not found.\n";
+    }
+
+    
+    void searchItem(int id) {
+        for (int i = 0; i < count; i++) {
+            if (items[i].ItemID == id) {
+                cout << "Found Item: " << items[i].ItemName
+                     << " | Qty: " << items[i].Quantity
+                     << " | Price: " << items[i].Price << "\n";
+                return;
+            }
+        }
+        cout << "Item not found.\n";
+    }
+
+    
+    void searchItem(string name) {
+        for (int i = 0; i < count; i++) {
+            if (items[i].ItemName == name) {
+                cout << "Found Item: ID " << items[i].ItemID
+                     << " | Qty: " << items[i].Quantity
+                     << " | Price: " << items[i].Price << "\n";
+                return;
+            }
+        }
+        cout << "Item not found.\n";
+    }
+
+    
+    void managePriceQuantityRowMajor() {
+        cout << "\nPrice-Quantity Table (Row-Major):\n";
+        for (int i = 0; i < count; i++) {
+            cout << items[i].ItemName << " => [ "
+                 << items[i].Price << " , "
+                 << items[i].Quantity << " ]\n";
+        }
+    }
+
+    
+    void managePriceQuantityColumnMajor() {
+        cout << "\nPrice-Quantity Table (Column-Major):\n";
+        cout << "ItemName\tPrice\tQuantity\n";
+        for (int i = 0; i < count; i++) {
+            cout << items[i].ItemName << "\t"
+                 << items[i].Price << "\t"
+                 << items[i].Quantity << "\n";
+        }
+    }
+
+    
+    void optimizeSparseStorage() {
+        cout << "\nSparse Storage (only non-zero qty):\n";
+        for (int i = 0; i < count; i++) {
+            if (items[i].Quantity != 0) {
+                cout << "(" << items[i].ItemID << ", "
+                     << items[i].ItemName
+                     << ", Qty=" << items[i].Quantity
+                     << ", Price=" << items[i].Price << ")\n";
+            }
+        }
+    }
+}; 
+
+int main() {
+    InventorySystem system;
+
+    
+    system.insertItem(1, "Rice", 50, 45.5);
+    system.insertItem(2, "Wheat", 0, 30.0);
+    system.insertItem(3, "Milk", 20, 25.0);
+
+    
+    system.searchItem(1);
+    system.searchItem("Milk");
+
+    
+    system.deleteItem(2);
+
+    
+    system.managePriceQuantityRowMajor();
+    system.managePriceQuantityColumnMajor();
+
+    
+    system.optimizeSparseStorage();
+
+    return 0;
+}
